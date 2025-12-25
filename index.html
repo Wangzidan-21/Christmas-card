@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>圣诞快乐 ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
+body{
+  overflow:hidden;
+  height:100vh;
+  background:linear-gradient(180deg,#8b0000,#c40000);
+}
+.slider{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+}
+.slides{
+  display:flex;
+  height:100%;
+  transition:transform .5s ease;
+}
+.slide{
+  min-width:100vw;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.card{
+  width:80%;
+  max-width:420px;
+  padding:32px 24px;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);
+  border-radius:24px;
+  color:#fff;
+  text-align:center;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.card:hover{
+  transform:scale(1.08);
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+.card h1{font-size:26px;margin-bottom:16px}
+.card p{font-size:16px;line-height:1.8}
+#countdown{margin-top:20px;font-size:15px;opacity:.9}
+.photo-page{
+  width:90%;
+  max-width:900px;
+}
+.photo-strip{
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  padding-bottom:12px;
+}
+.photo-strip img{
+  width:80vw;
+  max-width:420px;
+  flex-shrink:0;
+  scroll-snap-align:center;
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+.hint{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  color:rgba(255,255,255,.7);
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+<div class="slider">
+  <div class="slides" id="slides">
+
+    <!-- 第1页 -->
+    <section class="slide">
+      <div class="card">
+        <h1>🎄 圣诞快乐</h1>
+        <p>这个圣诞夜<br>我想把所有的温柔<br>都留给你</p>
+        <div id="countdown"></div>
+      </div>
+    </section>
+
+    <!-- 第2页：多张照片 -->
+    <section class="slide">
+      <div class="photo-page">
+        <div class="photo-strip">
+          <img src="us1.jpg" />
+          <img src="us2.jpg" />
+          <img src="us3.jpg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 第3页 -->
+    <section class="slide">
+      <div class="card">
+        <h1>❤️</h1>
+        <p>不止圣诞<br>以后的每一天<br>我都想陪你一起</p>
+        <p style="margin-top:20px">—— 爱你的 子丹</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="hint">🖱️ 鼠标拖动 / 📱 左右滑动</div>
+
+<script>
+const slides=document.getElementById('slides');
+let index=0,startX=0,dragging=false;
+function show(){slides.style.transform=`translateX(-${index*100}vw)`}
+
+function start(x){dragging=true;startX=x}
+function end(x){
+  if(!dragging)return;
+  let dx=x-startX;
+  if(dx<-80 && index<2) index++;
+  if(dx>80 && index>0) index--;
+  show();
+  dragging=false;
+}
+
+// mouse
+window.addEventListener('mousedown',e=>start(e.clientX));
+window.addEventListener('mouseup',e=>end(e.clientX));
+// touch
+window.addEventListener('touchstart',e=>start(e.touches[0].clientX));
+window.addEventListener('touchend',e=>end(e.changedTouches[0].clientX));
+
+// 倒计时
+function updateCountdown(){
+  const now=new Date();
+  const target=new Date(now.getFullYear(),11,25,0,0,0);
+  if(now>target) target.setFullYear(target.getFullYear()+1);
+  const diff=target-now;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  const s=Math.floor(diff%60000/1000);
+  document.getElementById('countdown').innerText=
+    `距离圣诞零点还有 ${d}天 ${h}时 ${m}分 ${s}秒`;
+}
+setInterval(updateCountdown,1000);updateCountdown();
+</script>
+</body>
+</html>
